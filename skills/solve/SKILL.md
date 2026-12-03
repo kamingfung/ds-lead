@@ -21,11 +21,15 @@ Solve a problem by testing a stated hypothesis, not by intuition. A clear hypoth
 4. Organize your notes into three separate parts: objectives, data and the issue tree.
 5. Put early solution ideas on a parking list.
 6. State one falsifiable first hypothesis, and label it an informed guess when you know little.
-7. Build the issue tree, where each branch is a condition you can test.
+7. List every assumption the problem statement takes as given, including the conventions nobody questioned. Give each a verdict:
+   - **Keep:** a measurement or a hard constraint backs it.
+   - **Discard:** you can state why it was adopted, and that reason no longer holds. "Nobody could explain it" is Investigate, not Discard.
+   - **Investigate:** name the data check that settles it, and add that check as a branch of the tree.
+8. Build the issue tree, where each branch is a condition you can test.
    - Every branch tests the hypothesis.
    - The branches are MECE.
    - If all branches hold, the opposite hypothesis cannot.
-8. Walk the stakeholder through the main branches before you compute anything.
+9. Walk the stakeholder through the main branches before you compute anything.
 
 ## Step 2: Drill Down
 
@@ -34,6 +38,7 @@ Solve a problem by testing a stated hypothesis, not by intuition. A clear hypoth
 - Segment every total and average by product, customer group, channel or region. A flat total revenue can hide one product up 20% and another down 15%.
 - Use the same definitions, units and time windows in every branch, so the numbers can be compared.
 - Compare against the past, three to five years back, and against peers. If peers moved the same way over the same period, a market-wide shift is the likelier explanation.
+- When a solution is justified by "team X does it this way", state the problem X solved and X's constraints (scale, team size, load). Keep the analogy only if they match ours on every dimension that drives the choice.
 - Write each formula in words before you add numbers, and check that every result is a plausible size. Example: revenue equals customers times orders per customer times average order value.
 - After each branch, write a one- or two-sentence interim summary. Keep it short enough to read aloud in under 30 seconds. Revise the hypothesis when the evidence contradicts it. Hold each conclusion loosely: when new data cuts against it, say so and change course at once instead of defending it.
 - Stop digging into a branch once more data would no longer change the recommendation.
@@ -44,6 +49,7 @@ Solve a problem by testing a stated hypothesis, not by intuition. A clear hypoth
 2. Back it with at most three quantified reasons, ordered by weight. Each reason should trace back to a branch in the issue tree, so the reader can follow the logic.
 3. Restate the recommendation, then name the risks, the assumptions to watch and the next analyses.
 4. For several options, keep an options-by-criteria scorecard from the start, and present it in the synthesis. Score each option on the same criteria and weights, so the ranking follows from the evidence.
+5. For a design option, remove one component at a time. If the success criterion from Step 1 still holds without it, drop it. Pass: every remaining component breaks the success criterion when removed.
 
 ## Anti-Patterns
 
