@@ -4,6 +4,8 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+- `solve`: Step 1 gives each assumption a verdict (Keep, Discard or Investigate) and makes every Investigate a tree branch. Step 2 checks "team X does it" analogies against X's constraints. Step 3 drops any design component the success criterion does not need.
+
 ## v1.2.0 (2026-11-27)
 
 One new `make-deck` block and a decisions log: no skill was removed or renamed.
