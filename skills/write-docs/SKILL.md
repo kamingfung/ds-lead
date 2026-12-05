@@ -1,6 +1,6 @@
 ---
 name: write-docs
-description: Use when writing or editing docs, changelogs, PR descriptions, wiki pages or chat replies. Not for a one-page report someone acts on (make-report).
+description: Use when writing or editing docs, changelogs or wiki pages. Not for a PR description (write-pr), a chat reply or message (debrief), or a one-page report (make-report).
 ---
 
 # Document Writing Standards
