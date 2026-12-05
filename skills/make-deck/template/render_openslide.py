@@ -54,7 +54,10 @@ export default PAGES.map(page) satisfies Page[];
 """
 
 # The slide styles are made for the HTML viewer, which hides every .slide but one.
-EMBED_CSS: str = ".slide{position:relative;display:block}\n"
+# open-slide drops list bullets, so a bulleted list would keep an empty indent: remove the indent.
+EMBED_CSS: str = (
+    ".slide{position:relative;display:block}\nul{list-style:none;padding-left:0}\n"
+)
 
 
 def render_openslide(deck: Deck, theme: Theme) -> str:

@@ -202,7 +202,7 @@ def _grid4(value: object) -> str:
     """Render up to four Bullets blocks as a 2 x 2 grid: block number, heading on one line, then bullets."""
     blocks: tuple[Bullets, ...] = value if isinstance(value, tuple) else (value,)
     cells: str = "".join(
-        f'<div class="cell"><h3><span class="n">{number}</span>{escape(block.heading)}</h3><ul>'
+        f'<div class="cell"><h3><span class="n">{number}</span> {escape(block.heading)}</h3><ul>'
         + "".join(_bullet(item) for item in block.items)
         + "</ul></div>"
         for number, block in enumerate(blocks, 1)

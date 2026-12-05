@@ -22,7 +22,7 @@ body{font-family:var(--body-font);color:var(--ink)}
 .slide[data-layout="note"] .r-heading{font-size:var(--subheading-px);font-weight:700;color:var(--ink)}
 .grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;height:100%}
 .cell h3{font-size:var(--subheading-px);font-weight:700;color:var(--ink)}
-.cell .n{font-weight:700;color:var(--accent);margin-right:12px}
+.cell .n{font-weight:700;color:var(--accent);margin-right:4px}
 .strip{background:var(--tint);padding:16px;height:100%}
 .strip p{margin:0}
 .multi>*{flex:1 1 0;min-width:0}
