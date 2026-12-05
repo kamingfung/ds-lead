@@ -66,7 +66,7 @@ def render_html(deck: Deck, theme: Theme) -> str:
         for number, slide in enumerate(slides, 1)
         for html in _sections(slide, number, theme)
     ]
-    css: str = _root_vars(theme) + (HERE / "deck.css").read_text(encoding="utf-8")
+    css: str = deck_css(theme) + (HERE / "viewer.css").read_text(encoding="utf-8")
     script: str = (HERE / "deck.js").read_text(encoding="utf-8")
     return "\n".join(
         [
@@ -89,6 +89,27 @@ def render_html(deck: Deck, theme: Theme) -> str:
             "",
         ]
     )
+
+
+def slide_pages(deck: Deck, theme: Theme) -> list[str]:
+    """Return one ``<section class="slide">`` per page for a pptx: a tabbed slide gives one page per tab.
+
+    The pages carry no viewer state, so ``deck_css`` alone styles them.
+    """
+    slides: tuple[Slide, ...] = deck.slides + sources_slides(deck)
+    pages: list[str] = []
+    for number, slide in enumerate(slides, 1):
+        tabs: Tabs | None = next(
+            (v for v in slide.regions.values() if isinstance(v, Tabs)), None
+        )
+        panels: list[int | None] = list(range(len(tabs.tabs))) if tabs else [None]
+        pages += [_section(slide, number, theme, "slide", i) for i in panels]
+    return pages
+
+
+def deck_css(theme: Theme) -> str:
+    """Return the theme variables and the slide styles, without the HTML viewer's rules."""
+    return _root_vars(theme) + (HERE / "deck.css").read_text(encoding="utf-8")
 
 
 def _root_vars(theme: Theme) -> str:

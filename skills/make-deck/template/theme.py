@@ -28,7 +28,6 @@ class Theme:
     head_font: str = "Arial"
     body_font: str = "Arial"
     mono_font_html: str = "Menlo"
-    mono_font_pptx: str = "Consolas"
     title_px: int = 32
     subheading_px: int = 24
     body_px: int = 19
@@ -50,11 +49,6 @@ class Theme:
             self.line_styles[index % len(self.line_styles)],
             self.markers[index % len(self.markers)],
         )
-
-
-def points(px: float) -> float:
-    """Convert CSS pixels to PowerPoint points at 1 px = 0.75 pt."""
-    return px * 0.75
 
 
 HOUSE: Theme = Theme()

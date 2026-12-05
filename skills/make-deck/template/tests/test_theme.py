@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from theme import HOUSE, points
+from theme import HOUSE
 
 
 def test_house_colors_fonts_and_sizes_match_the_brief() -> None:
@@ -55,14 +55,12 @@ def test_house_colors_fonts_and_sizes_match_the_brief() -> None:
         HOUSE.head_font,
         HOUSE.body_font,
         HOUSE.mono_font_html,
-        HOUSE.mono_font_pptx,
-    ) == ("Arial", "Arial", "Menlo", "Consolas")
+    ) == ("Arial", "Arial", "Menlo")
 
 
-def test_theme_is_frozen_and_points_convert_pixels() -> None:
+def test_theme_is_frozen() -> None:
     with pytest.raises(FrozenInstanceError):
         HOUSE.ink = "#000000"  # type: ignore[misc]
-    assert points(32) == 24.0
 
 
 def test_series_order_and_style_wrap_after_four() -> None:

@@ -8,7 +8,7 @@ An end-to-end, reproducible example built with [`ds-lead`](../../README.md) answ
 - **Production engineering:** Validates three public [Our World in Data](https://ourworldindata.org/) / FAOSTAT / UN WPP CSVs with [Pandera](schemas.py) schemas and unit tests (`tests/test_build_deck.py`).
 - **Deck and report from one set of figures:** `build_deck.py` builds a `spec.Deck` on the make-deck kit in `skills/make-deck/template/` and writes:
   - [`deck.html`](deck.html): a self-contained 1280x720 readout with a `Backup · Sources` table.
-  - [`deck.pptx`](deck.pptx): an editable PowerPoint copy of the same slides.
+  - [`deck.pptx`](deck.pptx): a PowerPoint copy of the same slides, exported through open-slide (`render_openslide.py`). Text and tables are editable; each chart is a picture.
   - [`report.html`](report.html): an interactive one-pager (section filters, a regional inspector, a capital reallocation explorer), filled from the same `Num` values and chart specs.
 
 ## Build

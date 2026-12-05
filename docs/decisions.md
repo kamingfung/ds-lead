@@ -77,3 +77,17 @@ This entry replaces the "image block" row in "2026-11-27: The deck has the five 
 | Stretch the picture to fill the region       | It distorts the chart. A centered fit keeps the aspect ratio.                                                           |
 
 **Evidence.** `skills/make-deck/template/tests/test_image.py`.
+
+## 2026-12-05: Write every pptx through open-slide, with charts as pictures
+
+**Chosen.** `render_openslide.export_pptx` is the only pptx path. It wraps the HTML pages of `render_html` in an open-slide project (a 1920 × 1080 canvas, scaled 1.5 ×) and clicks "Export as PPTX" in headless Chrome. `render_pptx.py` and python-pptx are removed. The pptx therefore has the layout of the HTML deck. Text, boxes and tables stay editable; each chart and diagram is one picture. This replaces the 2026-11-27 entries that kept native charts and drew pptx shapes in a second renderer.
+
+**Considered and rejected.**
+
+| Option                                                    | Why it was rejected                                                                                                                |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Keep `render_pptx.py` and add open-slide as a second path | Two pptx paths drift apart. The maintainer wants one.                                                                              |
+| Swap each chart picture for a native chart after export   | Tried on the food-supply deck with python-pptx. The maintainer compared both and judged the native charts worse than the pictures. |
+| Draw pages as React components, not HTML                  | It would duplicate every layout in TSX. Reusing the HTML keeps one source for the layouts.                                         |
+
+**Evidence.** `skills/make-deck/template/tests/test_render_openslide.py`; `examples/deck-gallery/gallery.pptx` (28 slides) built by `gallery.py`.
