@@ -65,6 +65,15 @@ open-slide turns the text, boxes and tables of each page into native PowerPoint 
 
 The footer source line and the `Backup · Sources` slides come from the `Num` sources. You do not write them by hand. To see every layout, run `python3 gallery.py <dir>` from `template/` with `PYTHONPATH=.`. The command writes a sample deck with one slide per layout.
 
+## Write HTML That Survives the pptx Export
+
+open-slide turns the DOM into shapes. It keeps an element's box, background and text. It drops CSS that has no PowerPoint form. Follow these rules in `deck.css` and `render_html.py`; the tests in `test_render_openslide.py` guard them.
+
+- Make a gap between two inline items a real space character. A `margin` on an inline span is dropped, so "1Before" runs together.
+- Give a pill or badge `display:inline-block` and a background. The export then draws it as its own shape beside the text. A plain inline span merges into its parent's text.
+- Do not rely on list bullets or `padding-left` for a list. The export drops the bullet and keeps the indent, so `render_openslide.py` removes both for the pptx only.
+- After any CSS change, rebuild `examples/deck-gallery/gallery.pptx` and look at the slides it affects.
+
 ## Two Modes
 
 - **Readout**: a result for decision-makers. Use the full anatomy, with 3 to 5 key numbers up front.

@@ -2,12 +2,15 @@
 
 import json
 import re
+from pathlib import Path
 
 from gallery import gallery_deck
 from render_html import slide_pages
 from render_openslide import render_openslide
 from spec import Deck
 from theme import HOUSE
+
+HERE: Path = Path(__file__).resolve().parents[1]
 
 
 def _pages(tsx: str) -> list[str]:
@@ -43,3 +46,23 @@ def test_a_tabbed_slide_gives_one_page_per_tab_and_no_tab_bar() -> None:
 
     assert not any("tab-bar" in page for page in pages)
     assert sum(1 for page in pages if 'data-layout="tabs"' in page) == 2
+
+
+def test_grid4_number_is_followed_by_a_real_space() -> None:
+    # The export drops an inline span's margin, so the gap must be a character.
+    pages: list[str] = slide_pages(gallery_deck(), HOUSE)
+    grid: str = next(p for p in pages if 'data-layout="grid4"' in p)
+
+    assert re.search(r'<span class="n">\d</span> \S', grid)
+
+
+def test_badge_is_an_inline_block_so_the_export_draws_its_own_pill() -> None:
+    css: str = (HERE / "deck.css").read_text(encoding="utf-8")
+
+    assert re.search(r"\.badge\{display:inline-block;", css)
+
+
+def test_pptx_pages_remove_the_list_indent_that_lost_its_bullet() -> None:
+    tsx: str = render_openslide(gallery_deck(), HOUSE)
+
+    assert "ul{list-style:none;padding-left:0}" in tsx
