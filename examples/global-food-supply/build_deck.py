@@ -1,4 +1,4 @@
-"""Build the global food supply readout as deck.html and deck.pptx from validated OWID CSVs."""
+"""Build the global food supply readout as deck.html and deck.pptx (through open-slide) from validated OWID CSVs."""
 
 from __future__ import annotations
 
@@ -24,9 +24,10 @@ ROOT: Path = Path(__file__).resolve().parent
 KIT_DIR: Path = ROOT.parents[1] / "skills" / "make-deck" / "template"
 sys.path.insert(0, str(KIT_DIR))
 
+# ruff: noqa: E402  (the kit imports need the path line above)
 from charts import ChartData
 from render_html import render_html
-from render_pptx import render_pptx
+from render_openslide import export_pptx
 from spec import (
     Bullet,
     Bullets,
@@ -49,7 +50,9 @@ CEREAL_SRC: str = f"OWID cereal index, pulled {PULL_DATE}"
 CALORIC_SRC: str = f"OWID daily caloric supply, pulled {PULL_DATE}"
 UNDER_SRC: str = f"OWID undernourishment, pulled {PULL_DATE}"
 DECK_TITLE: str = "Global food supply readout (1961–2024)"
-READOUT_TITLE: str = "Global food production outpaced population, yet Africa remains undernourished"
+READOUT_TITLE: str = (
+    "Global food production outpaced population, yet Africa remains undernourished"
+)
 READOUT_SUBTITLE: str = (
     "Capital allocation readout for 2027–2030 ag-tech and food-security investment: "
     "aggregate volume vs. regional yield-gap closure and distribution."
@@ -168,7 +171,9 @@ def _cereal_figures(df: pd.DataFrame) -> dict[str, Num]:
         "pop_growth_pct": Num(pop - 1.0, ".0%", CEREAL_SRC),
         "land_growth_pct": Num(area - 1.0, ".0%", CEREAL_SRC),
         "yield_growth_pct": Num(yld - 1.0, ".0%", CEREAL_SRC),
-        "world_yield_2023": Num(float(c23[CEREAL_YIELD_COL]) * 1000.0, ",.0f kg/ha", CEREAL_SRC),
+        "world_yield_2023": Num(
+            float(c23[CEREAL_YIELD_COL]) * 1000.0, ",.0f kg/ha", CEREAL_SRC
+        ),
     }
 
 
@@ -199,7 +204,9 @@ def _under_figures(df: pd.DataFrame) -> dict[str, Num]:
     return {
         "world_undernourish_2000": Num(world_00, ".1%", UNDER_SRC),
         "world_undernourish_2024": Num(world_24, ".1%", UNDER_SRC),
-        "world_undernourish_drop_pp": Num((world_00 - world_24) * 100.0, ".1f pp", UNDER_SRC),
+        "world_undernourish_drop_pp": Num(
+            (world_00 - world_24) * 100.0, ".1f pp", UNDER_SRC
+        ),
         "africa_undernourish_2024": Num(africa_24, ".1%", UNDER_SRC),
         "ssa_undernourish_2024": Num(ssa_24, ".1%", UNDER_SRC),
         "fao_floor_pct": Num(europe_24, ".1%", UNDER_SRC),
@@ -252,7 +259,15 @@ def _caloric_chart(df: pd.DataFrame) -> Chart:
     """Return daily per-capita caloric supply for the world, Asia and Africa, 1961 to 2023."""
     sampled: pd.DataFrame = _sample_years(df)
     series: tuple[tuple[str, tuple[float, ...]], ...] = tuple(
-        (label, tuple(float(v) for v in sampled.loc[sampled["entity"] == entity].sort_values("year")[CALORIC_COL]))
+        (
+            label,
+            tuple(
+                float(v)
+                for v in sampled.loc[sampled["entity"] == entity].sort_values("year")[
+                    CALORIC_COL
+                ]
+            ),
+        )
         for label, entity in CALORIC_LINES
     )
     data: ChartData = ChartData(
@@ -266,6 +281,7 @@ def _caloric_chart(df: pd.DataFrame) -> Chart:
 
 def _access_chart(df: pd.DataFrame) -> Chart:
     """Return undernourishment prevalence for the world and Africa, 2000 to 2024."""
+
     def prevalence(entity: str) -> tuple[float, ...]:
         sub: pd.DataFrame = df.loc[df["entity"] == entity].sort_values("year")
         return tuple(float(v) for v in sub[UNDERNOURISH_COL])
@@ -296,8 +312,18 @@ def build_caloric_table(df: pd.DataFrame) -> Table:
     for label, entity in TABLE_ROWS:
         k_23: float = kcal_at(df, entity, 2023)
         gain: float = k_23 - kcal_at(df, entity, 1961)
-        rows.append((label, Num(k_23, ",.0f kcal", CALORIC_SRC), Num(gain, "+,.0f kcal", CALORIC_SRC)))
-    return Table(("Region", "2023 supply", "Change since 1961"), tuple(rows), ("left", "right", "right"))
+        rows.append(
+            (
+                label,
+                Num(k_23, ",.0f kcal", CALORIC_SRC),
+                Num(gain, "+,.0f kcal", CALORIC_SRC),
+            )
+        )
+    return Table(
+        ("Region", "2023 supply", "Change since 1961"),
+        tuple(rows),
+        ("left", "right", "right"),
+    )
 
 
 def _para(*texts: str) -> Text:
@@ -416,7 +442,10 @@ def _access_slide(f: dict[str, Num], chart: Chart) -> Slide:
                 "Africa outlier",
                 f"Sub-Saharan Africa is {f['ssa_undernourish_2024'].text()}, nearly triple the global rate.",
             ),
-            Bullet("Capital implication", "Shift funding from acreage to African yield and storage."),
+            Bullet(
+                "Capital implication",
+                "Shift funding from acreage to African yield and storage.",
+            ),
         ),
         heading="Key takeaways",
     )
@@ -439,7 +468,11 @@ def _capital_slide(f: dict[str, Num]) -> Slide:
             f"Target: global and mature exporters. Global supply already at "
             f"{f['world_kcal_2023'].text()} kcal/day.",
             metric=f["world_kcal_2023"],
-            rows=(Bullet("Action", "Cap greenfield acreage capital; hold maintenance only."),),
+            rows=(
+                Bullet(
+                    "Action", "Cap greenfield acreage capital; hold maintenance only."
+                ),
+            ),
         ),
         Card(
             "Lever B",
@@ -447,7 +480,12 @@ def _capital_slide(f: dict[str, Num]) -> Slide:
             "Target: Sub-Saharan Africa. Yield share of historical cereal growth, 1961–2023.",
             metric=f["yield_share_pct"],
             badge="Recommended",
-            rows=(Bullet("Action", "Shift R&D budget from land clearing to regional yield trials."),),
+            rows=(
+                Bullet(
+                    "Action",
+                    "Shift R&D budget from land clearing to regional yield trials.",
+                ),
+            ),
         ),
         Card(
             "Lever C",
@@ -455,7 +493,12 @@ def _capital_slide(f: dict[str, Num]) -> Slide:
             f"Target: Africa. Undernourishment stands at {f['africa_undernourish_2024'].text()} "
             "despite a global surplus.",
             metric=f["africa_undernourish_2024"],
-            rows=(Bullet("Action", "Co-finance post-harvest loss reduction near smallholder corridors."),),
+            rows=(
+                Bullet(
+                    "Action",
+                    "Co-finance post-harvest loss reduction near smallholder corridors.",
+                ),
+            ),
         ),
     )
     return Slide(
@@ -496,18 +539,28 @@ def build_deck_spec(
         _capital_slide(figs),
         _references_slide(),
     )
-    return Deck(title=DECK_TITLE, short_title="Global food supply", as_of=PULL_DATE, slides=slides)
+    return Deck(
+        title=DECK_TITLE,
+        short_title="Global food supply",
+        as_of=PULL_DATE,
+        slides=slides,
+    )
 
 
-def build_food_supply_deck(data_dir: Path = DATA_DIR, out_dir: Path = ROOT) -> Deck:
-    """Validate the data, build the deck spec and write deck.html and deck.pptx to out_dir."""
+def build_food_supply_deck(
+    data_dir: Path = DATA_DIR, out_dir: Path = ROOT, write_pptx: bool = True
+) -> Deck:
+    """Validate the data, build the deck spec and write deck.html, and deck.pptx unless write_pptx is False.
+
+    The pptx comes from open-slide, which needs node, npm and Chrome, so the tests skip it."""
     cereal_df, caloric_df, under_df = load_validated_datasets(data_dir)
     figs = compute_figures(cereal_df, caloric_df, under_df)
     charts = build_charts(cereal_df, caloric_df, under_df)
     deck = build_deck_spec(figs, charts, build_caloric_table(caloric_df))
     validate(deck)
     (out_dir / "deck.html").write_text(render_html(deck, HOUSE), encoding="utf-8")
-    (out_dir / "deck.pptx").write_bytes(render_pptx(deck, HOUSE))
+    if write_pptx:
+        export_pptx(deck, HOUSE, out_dir / "deck.pptx")
     return deck
 
 

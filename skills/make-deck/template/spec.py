@@ -105,9 +105,9 @@ class Chart:
 
 @dataclass(frozen=True)
 class Image:
-    """A PNG picture, such as a make-chart figure, for a chart PowerPoint cannot draw natively.
+    """A PNG picture, such as a make-chart figure, for a chart the five chart kinds cannot draw.
 
-    The pptx shows it as a picture, so it has no "Edit Data". Regenerate the PNG to change it.
+    Regenerate the PNG to change it.
     """
 
     path: str

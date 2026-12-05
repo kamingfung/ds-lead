@@ -13,7 +13,7 @@ from pathlib import Path
 
 from charts import ChartData
 from render_html import render_html
-from render_pptx import render_pptx
+from render_openslide import export_pptx
 from spec import (
     Bar,
     Bullet,
@@ -769,7 +769,7 @@ def write_outputs(deck: Deck, out_dir: Path) -> None:
     """Write gallery.html and gallery.pptx into out_dir, creating it when missing."""
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "gallery.html").write_text(render_html(deck, HOUSE), encoding="utf-8")
-    (out_dir / "gallery.pptx").write_bytes(render_pptx(deck, HOUSE))
+    export_pptx(deck, HOUSE, out_dir / "gallery.pptx")
 
 
 def main(argv: list[str]) -> int:

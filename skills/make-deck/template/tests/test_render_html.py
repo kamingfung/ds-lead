@@ -220,7 +220,9 @@ def test_theme_tokens_become_css_variables() -> None:
 
 
 def test_css_reads_variables_only_and_sets_print_and_reduced_motion() -> None:
-    css: str = (HERE / "deck.css").read_text(encoding="utf-8")
+    css: str = (HERE / "deck.css").read_text(encoding="utf-8") + (
+        HERE / "viewer.css"
+    ).read_text(encoding="utf-8")
     assert re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(", css) is None
     assert (
         "@page{size:1280px 720px;margin:0}" in css and "prefers-reduced-motion" in css
@@ -474,7 +476,7 @@ def test_cover_slide_css_sets_an_ink_background():
 
 def test_print_copies_of_a_tabs_slide_show_their_panel():
     # Arrange
-    css = (HERE / "deck.css").read_text()
+    css = (HERE / "viewer.css").read_text()
     # Act / Assert
     assert (
         ".slide.print-only .tab-panel{display:block!important;animation:none!important;opacity:1!important}"
