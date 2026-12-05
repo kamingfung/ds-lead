@@ -12,7 +12,7 @@ Stop at the first rung that holds. Only descend when the rung above genuinely do
 4. **Can it be one line?** Write one line.
 5. **Only then:** write the minimum code that works — no scaffolding, no "for later".
 
-If you consciously stop above a full implementation because a simpler form holds for now, leave a plain-words comment naming the limit (with a number) and the upgrade path (no tag word; mention "deliberate simplification" in the PR description):
+If you consciously stop above a full implementation because a simpler form holds for now, leave a plain-words comment naming the limit (with a number) and the upgrade path:
 
 ```python
 # Linear scan; fine below ~10k rows. Switch to an index lookup above that.

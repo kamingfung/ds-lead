@@ -1,0 +1,13 @@
+{
+  "name": "ds-lead",
+  "owner": { "name": "Ka Ming Fung" },
+  "plugins": [
+    {
+      "name": "ds-lead",
+      "source": "./",
+      "strict": false,
+      "description": "Agent skills for data science work that ends in a decision.",
+      "skills": "./skills/"
+    }
+  ]
+}

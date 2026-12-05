@@ -61,6 +61,18 @@ npx skills add kamingfung/ds-lead --skill '*' --global
 The [skills CLI](https://skills.sh) installs every skill into your agents. Add `--agent claude-code` (or `codex`, `gemini-cli`, `antigravity`) to pick one, or drop `--global` to install into the current project only.
 
 <details>
+<summary><b>Claude Code, as a plugin</b></summary>
+
+```bash
+claude plugin marketplace add kamingfung/ds-lead
+claude plugin install ds-lead@ds-lead
+```
+
+`.claude-plugin/marketplace.json` lists the plugin and its `skills/` folder.
+
+</details>
+
+<details>
 <summary><b>Antigravity, as a plugin</b></summary>
 
 ```bash
@@ -102,6 +114,7 @@ done
 ```bash
 git -C ~/repos/ds-lead pull     # symlinked installs update at once
 npx skills update               # skills CLI installs
+claude plugin update ds-lead@ds-lead   # Claude Code plugin
 
 rm ~/.gemini/config/plugins/ds-lead   # Antigravity plugin
 npx skills remove defaults workflows session coding write-docs plan-work plan-training write-pr review-pr worktrees debrief make-report make-deck make-chart solve write-skill --global
