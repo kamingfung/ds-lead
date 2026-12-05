@@ -5,6 +5,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 ## Unreleased
 
 - `make-deck`: open-slide is now the only way to write a `.pptx`. `render_openslide.export_pptx` wraps the HTML pages in an open-slide project and exports them, so the pptx has the layout of the HTML deck. Charts and diagrams are pictures, not native charts, so they have no "Edit Data". `render_pptx.py`, `points()` and the python-pptx and Pillow dependencies are gone, and a rebuilt `.pptx` no longer has identical bytes. The export needs Node, npm and Chrome. `deck.css` now holds slide styles only; `viewer.css` holds the HTML viewer's. The gallery and the food-supply example are regenerated, and `deck-gallery/gallery.pptx` is rebuilt.
+- `make-deck`: new `SKILL.md` section "Write HTML That Survives the pptx Export" and three tests keep three export losses fixed: a number glued to its heading, a badge drawn inside its tag text, and an empty list indent. The pptx also drops a list indent where open-slide drops the bullet.
 - `make-deck`: the `RECOMMENDED` badge on a card is an inline block, so a pptx draws it as its own pill beside the tag.
 - Claude Code installs the plugin from `.claude-plugin/marketplace.json`; before, `claude plugin update` could not find it. `coding`: a deliberate-simplification comment may carry a tag word.
 - `write-docs`: no longer triggers on a PR description (`write-pr`) or a chat reply (`debrief`), so each case has one skill.
