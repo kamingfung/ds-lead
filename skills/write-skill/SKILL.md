@@ -1,6 +1,6 @@
 ---
 name: write-skill
-description: Use when creating, editing or reviewing a skill or agent instruction file - its size, structure, triggers and overlap - or when a mistake an agent repeats needs a fix.
+description: Use when creating, editing or reviewing a skill or agent instruction file - its size, structure, triggers and overlap - when a mistake an agent repeats needs a fix, or when auditing a set of agent instructions.
 ---
 
 # Skill Standards
@@ -34,6 +34,10 @@ When the same mistake happens a second time, use the first fix in this list that
 - Keep one table per repository, in a skill that loads only on request, with one row per rule and what enforces it: a hook, a test, a CI step, or "none: judgment". This repository's table is [references/enforcement.md](references/enforcement.md).
 - When a rule marked "none" is broken again, move it to a stronger fix in the same change.
 - Delete a rule when its mistake can no longer happen.
+
+## Audit a Set of Instructions
+
+To cut a repository's or a person's agent instructions down to what earns its context, follow [references/audit.md](references/audit.md).
 
 ## Structure
 

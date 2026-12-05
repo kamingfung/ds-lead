@@ -5,6 +5,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 ## Unreleased
 
 - Claude Code installs the plugin from `.claude-plugin/marketplace.json`; before, `claude plugin update` could not find it. `coding`: a deliberate-simplification comment may carry a tag word.
+- `write-skill`: an audit procedure for a set of agent instructions (inventory, conflicts, classification, ablation, report) in `references/audit.md`.
 - `solve`: Step 1 gives each assumption a verdict (Keep, Discard or Investigate) and makes every Investigate a tree branch. Step 2 checks "team X does it" analogies against X's constraints. Step 3 drops any design component the success criterion does not need.
 
 ## v1.2.0 (2026-11-27)
