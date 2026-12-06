@@ -4,6 +4,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+- `defaults` loads under a YAML parser. `plan-training` and `review-pr` keep citations in `SOURCES.md`. The README skill count matches the 16 skills. A check fails when skill front matter, that count, a relative link, a citation outside `SOURCES.md`, or a path in the enforcement table is wrong.
 - Claude Code installs the plugin from `.claude-plugin/marketplace.json`; before, `claude plugin update` could not find it. `coding`: a deliberate-simplification comment may carry a tag word.
 - `write-docs`: no longer triggers on a PR description (`write-pr`) or a chat reply (`debrief`), so each case has one skill.
 - `write-skill`: an audit procedure for a set of agent instructions (inventory, conflicts, classification, ablation, report) in `references/audit.md`.
