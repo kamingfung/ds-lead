@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check drafted review comments and the summary against the review format.
 
-Usage: python check_drafts.py <draft folder>
-       python check_drafts.py --selftest
+Usage: python3 check_drafts.py <draft folder>
+       python3 check_drafts.py --selftest
 
 The folder holds summary.md and one *.md file per inline comment. Prints one FAIL line per
 problem and returns 1; otherwise prints "drafts ok" and returns 0. Format: references/format.md.

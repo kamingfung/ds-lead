@@ -50,6 +50,12 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: check-skill-contract
+        name: skill front matter, links, citations and the README count
+        entry: python3 scripts/check_skill_contract.py
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: test-ask-before-push
         name: the push-gate hook asks on every push form
         entry: python3 hooks/ask_before_push.py --selftest
