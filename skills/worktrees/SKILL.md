@@ -33,7 +33,7 @@ Default: a normal clone stays on `main`, and every other branch lives in a sibli
     └── <ticket>-other-task/
 ```
 
-- **Exception, app-managed worktrees:** the Claude desktop app creates its own worktrees in `<repo>/.claude/worktrees/` and may recycle them. Leave those to the app; do not move them.
+- **Exception, app-managed worktrees:** the Claude desktop app creates its own worktrees and may recycle them. They sit in `<repo>/.claude/worktrees/` or, for a session started with its own worktree, in `~/repos/<repo>-worktrees/<branch>-<suffix>` (a hyphen, not a dot). Leave those to the app; do not move them. Create your own with `<repo>.worktrees/<branch>`.
 - **Folder name:** use the `<ticket>-short-description` slug, not a branch name with slashes (`claude/foo` would nest folders).
 
 Variant, bare clone: keep the git database in `~/repos/<repo>.git` and add `main` as a worktree. Use it only if you want no main checkout at all.
