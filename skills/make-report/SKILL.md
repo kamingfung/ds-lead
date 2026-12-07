@@ -46,7 +46,7 @@ Finish each step and its gate before you start the next step.
 
 ## References
 
-- [references/standard.md](references/standard.md): front matter, body, business language, figures, numbers, outcome block and back matter rules that the company plugin does not hold yet.
+- [references/standard.md](references/standard.md): front matter, body, business language, figures, numbers, outcome block and back matter rules that add to `debrief`.
 - [references/format-html.md](references/format-html.md): the layout and a skeleton for the HTML one-pager.
 - [references/checklist.md](references/checklist.md): the checklist to run at step 8.
 - [references/experiment.md](references/experiment.md): section order and rules for an experiment report.

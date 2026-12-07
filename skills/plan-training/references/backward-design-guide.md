@@ -1,6 +1,6 @@
 # Backward Course Design & Bloom's Taxonomy Guide
 
-This reference guide breaks down Stage 1 (Intended Learning Outcomes) and Stage 2 (Assessment Evidence) of the Wiggins & McTighe Backward Design framework for university STEM and technical courses.
+This reference guide breaks down Stage 1 (Intended Learning Outcomes) and Stage 2 (Assessment Evidence) of backward design for university STEM and technical courses.
 
 ---
 

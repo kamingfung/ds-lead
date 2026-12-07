@@ -1,10 +1,10 @@
-# Actionable Feedback & Specifications Grading Guide
+# Actionable Feedback and Specifications Grading
 
-Adapted from Ambrose et al. (*How Learning Works: Seven Research-Based Principles for Smart Teaching*, 2010) and Linda Nilson (*Specifications Grading: Restoring Rigor, Motivating Learners, and Saving Faculty Time*, 2014).
+Four criteria for feedback, then specifications grading.
 
 ---
 
-## 1. The Ambrose Feedback Framework
+## 1. Feedback criteria
 
 Feedback is one of the single most powerful drivers of learner learning, but only when it meets four specific criteria:
 
@@ -29,7 +29,7 @@ Feedback is one of the single most powerful drivers of learner learning, but onl
 
 ---
 
-## 2. Specifications Grading (Nilson)
+## 2. Specifications grading
 
 Traditional partial-credit point deduction creates high grading overhead and causes learners to obsess over points rather than understanding. **Specifications Grading** shifts the focus to mastery of standards.
 

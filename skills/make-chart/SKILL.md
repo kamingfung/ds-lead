@@ -1,8 +1,6 @@
 ---
 name: make-chart
 description: "Use when making or restyling a matplotlib or seaborn figure, or changing chart colors; it gives a style setter, a chart header, axis rules and 15 recipes on a colorblind-safe palette."
-author: Ka Ming Fung
-license: MIT
 ---
 
 # Make a Chart

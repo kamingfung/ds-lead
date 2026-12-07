@@ -103,7 +103,7 @@ Treat a skill folder as a small codebase. Each bullet ends on a check you can ru
 
 ## Review Pass
 
-Run this pass on every new or changed skill before you push it, one sentence at a time. Each point ends on a check you can answer yes or no. It follows Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) skill; the wording here is our own.
+Run this pass on every new or changed skill before you push it, one sentence at a time. Each point ends on a check you can answer yes or no. The wording of this pass is our own.
 
 1. **The description is a pointer.** It is always in context, so prune it hardest. It names the skill and lists each distinct case that should trigger it, with the key word first. Give one trigger per case: two words for the same case are one trigger written twice. Check: every word in the description either names the skill or adds a case.
 2. **Choose who invokes it.** Keep a model-facing trigger (a description or a file-path trigger) only when an agent must reach the skill by itself. A skill people only call by hand loads by name and costs no context. Check: the skill loads the same way in every AI tool the repo supports, or the repo changelog says why not.

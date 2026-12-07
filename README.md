@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/v/tag/kamingfung/ds-lead?label=version&color=111111&style=flat-square" alt="Latest release tag">
-  <img src="https://img.shields.io/badge/skills-17-111111?style=flat-square" alt="17 skills">
+  <img src="https://img.shields.io/badge/skills-16-111111?style=flat-square" alt="16 skills">
   <img src="https://img.shields.io/badge/spec-agent--plugins%201.0.0-111111?style=flat-square" alt="agent-plugins 1.0.0">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
@@ -21,7 +21,7 @@
 
 As a data science tech lead, these are the skills I hand my own team and agents: each one comes from a mistake I saw repeat in real work, follows a method that predates AI, and is small enough to read in five minutes.
 
-Most agent skills are written for software features. Data science work fails in different places: an analysis answers a question nobody asked, a number in the deck cannot be traced, a pipeline has no tests, and the stakeholder reads three paragraphs before the answer. These seventeen skills make an agent work the way a senior data scientist does at each of those points. They are plain Markdown, so they work in Claude Code, Codex, Gemini CLI, Cursor, Grok, Antigravity and other agents that read Agent Skills. No MCP servers, no build step.
+Most agent skills are written for software features. Data science work fails in different places: an analysis answers a question nobody asked, a number in the deck cannot be traced, a pipeline has no tests, and the stakeholder reads three paragraphs before the answer. These 16 skills make an agent work the way a senior data scientist does at each of those points. They are plain Markdown, so they work in Claude Code, Codex, Gemini CLI, Cursor, Grok, Antigravity and other agents that read Agent Skills. No MCP servers, no build step.
 
 <p align="center">
   <img src="assets/lifecycle.svg" alt="The ds-lead workflow in five stages. Plan: /plan-work. Frame: /solve. Build: /coding and /worktrees. Review: /review-pr and /write-pr. Deliver: /debrief, /make-report, /make-deck and /make-chart. Used at every stage: /defaults, /workflows, /session, /write-docs and /write-skill." width="100%">
@@ -218,4 +218,4 @@ Their licenses and notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES
 
 `solve` follows the case-interview approach in V. Cheng, _Case Interview Secrets_ (Innovation Press, 2012), and M. P. Cosentino, _Case in Point_, 9th ed. (Burgee Press, 2016); the wording is our own.
 
-Each skill lists its sources in `skills/<name>/SOURCES.md`: which idea, number or quote comes from which source, and the full reference. The skill files carry no citations, so they stay short for the agent.
+When a skill draws on a published source, `skills/<name>/SOURCES.md` lists which idea, number or quote comes from which source. The other files in that skill carry no citations, so they stay short for the agent.

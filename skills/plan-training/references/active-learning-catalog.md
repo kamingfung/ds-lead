@@ -1,6 +1,6 @@
-# Evidence-Based Active Learning Catalog (21 Strategies from Tanner 2013)
+# Active Learning Catalog
 
-This catalog summarizes evidence-based pedagogical strategies for higher education and STEM classrooms, adapted from Kimberly Tanner's *Structure Matters: Twenty-One Teaching Strategies that Promote Learner Engagement and Cultivate Classroom Equity* (CBE—Life Sciences Education, 2013).
+Twenty-one classroom protocols. Run each one as written.
 
 ---
 
@@ -38,7 +38,7 @@ This catalog summarizes evidence-based pedagogical strategies for higher educati
 
 ## Category 4: Deepening Conceptual Understanding & Collaboration
 
-12. **Concept Tests & Peer Instruction (Eric Mazur / Carl Wieman)**:
+12. **Concept tests and peer instruction**:
     - Pose a conceptual multiple-choice question targeting a common misconception.
     - Learners vote individually (Clickers / Polling / Slido).
     - If 30%–70% answer correctly: tell learners to find someone with a *different* answer and convince them.

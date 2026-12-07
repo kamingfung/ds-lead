@@ -17,7 +17,14 @@ Enforcer values: **design** (the mistake cannot happen), **hook** (Claude Code r
 | A skill file stays within 200 lines                        | `write-skill`, Sizing Guidelines                 | pre-commit: `scripts/check_skill_files.py`                                                                |
 | No two tracked files are byte-identical                    | `write-skill`, Write Skill Files Like Clean Code | pre-commit: `scripts/check_skill_files.py`                                                                |
 | Soundness before style in a review                         | `review-pr`, `references/standard.md`            | none: judgment                                                                                            |
-| A report title states the answer with its key number       | `make-report`                                    | script: `scripts/check_report.py` warns on the title; the agent runs it by hand                           |
+| A report title states the answer with its key number       | `make-report`                                    | script: `skills/make-report/scripts/check_report.py` warns on the title; the agent runs it by hand        |
+| Front matter: `name` and `description` only, name matches  | `write-skill`                                    | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| The README skill count matches the skill folders           | `README.md`                                      | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| A relative Markdown link points at a file that exists      | all skills                                       | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| A citation lives in `SOURCES.md`, not in the skill text    | `write-skill`, Writing Rules                     | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| A path in this table points at a file that exists          | this table                                       | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| A skill tells the agent to run `python3`                   | `review-pr`                                      | pre-commit and CI: `scripts/check_skill_contract.py`                                                      |
+| A pull request runs the skill checks                       | `.github/workflows/checks.yml`                   | CI: `.github/workflows/checks.yml`                                                                        |
 
 ## Next candidates
 

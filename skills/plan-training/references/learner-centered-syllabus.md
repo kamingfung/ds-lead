@@ -1,6 +1,6 @@
 # Learner-Centered Syllabus Construction: Rubric and Template
 
-Adapted from the **MIT Kaufman Teaching Certificate Program (KTCP)** Workshop on Syllabus Construction, this guide contrasts traditional teacher-centered syllabi with evidence-based learner-centered syllabi.
+This guide contrasts traditional teacher-centered syllabi with evidence-based learner-centered syllabi. The syllabus rubric follows the MIT Kaufman Teaching Certificate Program workshop on syllabus construction.
 
 ---
 
