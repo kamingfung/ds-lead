@@ -1,13 +1,17 @@
-"""Tests for the open-slide page of a deck: the TSX source, not the node export."""
+"""Tests for the open-slide page of a deck: the TSX source, and one real export when the tools exist."""
 
 import json
 import re
+import shutil
+import zipfile
 from pathlib import Path
+
+import pytest
 
 from gallery import gallery_deck
 from render_html import slide_pages
-from render_openslide import render_openslide
-from spec import Deck
+from render_openslide import export_pptx, find_chrome, render_openslide
+from spec import Deck, Para, Run, Slide, Text
 from theme import HOUSE
 
 HERE: Path = Path(__file__).resolve().parents[1]
@@ -66,3 +70,43 @@ def test_pptx_pages_remove_the_list_indent_that_lost_its_bullet() -> None:
     tsx: str = render_openslide(gallery_deck(), HOUSE)
 
     assert "ul{list-style:none;padding-left:0}" in tsx
+
+
+def _can_export() -> bool:
+    return (
+        bool(shutil.which("node") and shutil.which("npm") and shutil.which("npx"))
+        and find_chrome() is not None
+    )
+
+
+@pytest.mark.skipif(not _can_export(), reason="needs node, npm, npx and Chrome")
+def test_export_writes_a_pptx_with_one_slide_per_slide(tmp_path: Path) -> None:
+    # Arrange: two slides and no Num, so no Backup · Sources slide is added
+    deck: Deck = Deck(
+        title="Export test",
+        short_title="Export test",
+        as_of="2025-09-08",
+        slides=(
+            Slide(
+                "brief",
+                "First slide states a claim",
+                regions={"body": Text((Para((Run("One."),)),))},
+            ),
+            Slide(
+                "brief",
+                "Second slide states another",
+                regions={"body": Text((Para((Run("Two."),)),))},
+            ),
+        ),
+    )
+    out: Path = tmp_path / "deck.pptx"
+
+    # Act
+    export_pptx(deck, HOUSE, out)
+
+    # Assert
+    with zipfile.ZipFile(out) as pptx:
+        slides: list[str] = [
+            n for n in pptx.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)
+        ]
+    assert len(slides) == 2
