@@ -5,6 +5,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 ## Unreleased
 
 - `session`: the progress file gains an append-only Results section that logs each analysis result with its date and data snapshot, so a result that moves with the data stays traceable. `write-docs`: new section 8, Model Docs, defines one `MODEL.md` per model folder; new pre-push check `scripts/check_model_doc.py` fails a branch that changes model code without its `MODEL.md`. `plan-work`: new step 3 and section Oracle Sizing, a go or no-go on the impact of a perfect model.
+- `worktrees`: names the app-managed folder `<repo>-worktrees/<branch>-<suffix>` as an exception next to `.claude/worktrees/`, so agents leave it alone and create their own in `<repo>.worktrees/`.
 - `plan-training`: the four reference files pass Prettier, so the pre-push check no longer rewrites them. No content change.
 - `defaults` loads under a YAML parser. `plan-training` and `review-pr` keep citations in `SOURCES.md`. The README skill count matches the 16 skills. A check fails when skill front matter, that count, a relative link, a citation outside `SOURCES.md`, or a path in the enforcement table is wrong. ([#22](https://github.com/kamingfung/ds-lead/pull/22))
 - Claude Code installs the plugin from `.claude-plugin/marketplace.json`; before, `claude plugin update` could not find it. `coding`: a deliberate-simplification comment may carry a tag word.
