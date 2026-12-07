@@ -11,11 +11,13 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import socket
 import subprocess
 import sys
 import tempfile
 import time
+import uuid
 import urllib.request
 from pathlib import Path
 
@@ -25,7 +27,6 @@ from theme import Theme
 
 HERE: Path = Path(__file__).resolve().parent
 CLI_VERSION: str = "2.0.1"
-SLIDE_ID: str = "deck"
 SCALE: float = 1.5  # open-slide's canvas is 1920 x 1080; the kit's is 1280 x 720
 CACHE: Path = (
     Path(os.environ.get("MAKE_DECK_HOME", Path.home() / ".cache" / "make-deck"))
@@ -79,8 +80,13 @@ def export_pptx(deck: Deck, theme: Theme, out_path: Path) -> None:
     The first call scaffolds the project into ``CACHE`` (needs network, node and npm). Chrome must
     be installed; set ``CHROME`` to its executable when it is not in a standard place.
     """
+    chrome: str | None = find_chrome()
+    if chrome is None:
+        raise RuntimeError("Chrome not found. Set CHROME to its executable.")
     project: Path = _project()
-    slide_dir: Path = project / "slides" / SLIDE_ID
+    # One slide id per call, so two parallel exports in the shared project do not clobber each other.
+    slide_id: str = f"deck-{uuid.uuid4().hex[:8]}"
+    slide_dir: Path = project / "slides" / slide_id
     slide_dir.mkdir(parents=True, exist_ok=True)
     (slide_dir / "index.tsx").write_text(
         render_openslide(deck, theme), encoding="utf-8"
@@ -96,17 +102,19 @@ def export_pptx(deck: Deck, theme: Theme, out_path: Path) -> None:
             start_new_session=True,
         )
         try:
-            url: str = f"http://localhost:{web_port}/s/{SLIDE_ID}"
-            _wait_for(url)
+            url: str = f"http://localhost:{web_port}/s/{slide_id}"
+            _wait_for(url, server)
             subprocess.run(
                 ["node", str(HERE / "export_pptx.mjs"), url, tmp, str(_free_port())],
                 check=True,
+                env={**os.environ, "CHROME": chrome},
             )
             made: list[Path] = sorted(Path(tmp).glob("*.pptx"))
             out_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(made[0]), out_path)
         finally:
             _stop(server)
+            shutil.rmtree(slide_dir, ignore_errors=True)
 
 
 def _project() -> Path:
@@ -118,7 +126,22 @@ def _project() -> Path:
             cwd=CACHE.parent,
             check=True,
         )
+        # init resolves the dependency ranges of the day; install the versions this kit was tested with.
+        for name in ("package.json", "package-lock.json"):
+            shutil.copy(HERE / "open-slide-project" / name, CACHE / name)
+        subprocess.run(["npm", "ci"], cwd=CACHE, check=True)
     return CACHE
+
+
+def find_chrome() -> str | None:
+    """Return the Chrome executable: ``CHROME``, a standard install path, or one on the PATH."""
+    candidates: list[str | None] = [
+        os.environ.get("CHROME"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+    ]
+    return next((c for c in candidates if c and Path(c).exists()), None)
 
 
 def _free_port() -> int:
@@ -127,9 +150,13 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _wait_for(url: str, seconds: int = 90) -> None:
+def _wait_for(url: str, server: subprocess.Popen[bytes], seconds: int = 90) -> None:
     deadline: float = time.monotonic() + seconds
     while time.monotonic() < deadline:
+        if server.poll() is not None:
+            raise RuntimeError(
+                f"open-slide dev server exited with code {server.returncode}"
+            )
         try:
             urllib.request.urlopen(url, timeout=2).close()
             return
@@ -143,8 +170,12 @@ def _stop(server: subprocess.Popen[bytes]) -> None:
     if sys.platform == "win32":
         server.terminate()
         return
+    group: int = server.pid  # start_new_session made the server its own group leader
     try:
-        os.killpg(os.getpgid(server.pid), 15)
+        os.killpg(group, signal.SIGTERM)
+        server.wait(timeout=10)
     except ProcessLookupError:
         pass
-    server.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        os.killpg(group, signal.SIGKILL)
+        server.wait()

@@ -60,7 +60,7 @@ open-slide turns the text, boxes and tables of each page into native PowerPoint 
 3. Collect the slides in `Deck(title, short_title, as_of, slides)`.
 4. Call `validate(deck)`. It raises `ValueError` and names the slide number when a region has the wrong block type, too many items or no required block.
 5. Write the string from `render_html(deck, HOUSE)` to an `.html` file.
-6. Call `export_pptx(deck, HOUSE, Path("deck.pptx"))` from `render_openslide`. Do this only when someone asks for a pptx. It needs Node, npm and Chrome. The first call installs open-slide 2.0.1 into `~/.cache/make-deck/` (set `MAKE_DECK_HOME` to move it; set `CHROME` when Chrome is not in a standard place). Each call takes about 15 seconds.
+6. Call `export_pptx(deck, HOUSE, Path("deck.pptx"))` from `render_openslide`. Do this only when someone asks for a pptx. It needs Node, npm and Chrome. The first call installs open-slide 2.0.1 into `~/.cache/make-deck/`, with the dependency versions in `template/open-slide-project/package-lock.json` (`npm ci`) (set `MAKE_DECK_HOME` to move it; set `CHROME` when Chrome is not in a standard place). Each call takes about 15 seconds.
 7. Print the PDF with the headless Chrome command in `examples/deck-gallery/README.md`.
 
 The footer source line and the `Backup · Sources` slides come from the `Num` sources. You do not write them by hand. To see every layout, run `python3 gallery.py <dir>` from `template/` with `PYTHONPATH=.`. The command writes a sample deck with one slide per layout.
