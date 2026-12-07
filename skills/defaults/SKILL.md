@@ -1,6 +1,6 @@
 ---
 name: defaults
-description: Apply at the start of any task: challenge the idea and reply with the answer first.
+description: "Apply at the start of any task: challenge the idea and reply with the answer first."
 ---
 
 # Defaults

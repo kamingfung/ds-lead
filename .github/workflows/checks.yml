@@ -1,0 +1,28 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  skill-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skill checks and script self-tests
+        run: |
+          set -eu
+          python3 scripts/check_skill_contract.py
+          python3 scripts/check_skill_contract.py --selftest
+          python3 scripts/check_skill_refs.py
+          python3 scripts/check_skill_refs.py --selftest
+          python3 scripts/check_skill_files.py
+          python3 scripts/check_skill_files.py --selftest
+          python3 scripts/check_palette_sync.py
+          python3 scripts/check_palette_sync.py --selftest
+          python3 scripts/check_changelog.py --selftest
+          python3 scripts/rule_inventory.py --selftest
+          python3 hooks/ask_before_push.py --selftest
+          python3 skills/make-report/scripts/check_report.py --selftest
+          python3 skills/review-pr/scripts/check_drafts.py --selftest

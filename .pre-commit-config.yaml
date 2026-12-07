@@ -50,6 +50,12 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: check-skill-contract
+        name: skill front matter, links, citations and the README count
+        entry: python3 scripts/check_skill_contract.py
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: test-ask-before-push
         name: the push-gate hook asks on every push form
         entry: python3 hooks/ask_before_push.py --selftest
@@ -63,3 +69,16 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-push]
+      - id: check-model-doc
+        name: MODEL.md changes with its model code
+        entry: python3 scripts/check_model_doc.py --base origin/main
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: test-check-model-doc
+        name: the model-doc check passes its self-test
+        entry: python3 scripts/check_model_doc.py --selftest
+        language: system
+        pass_filenames: false
+        files: ^scripts/check_(model_doc|changelog)\.py$

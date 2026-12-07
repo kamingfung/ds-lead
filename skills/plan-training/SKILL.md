@@ -37,8 +37,8 @@ The guiding philosophy is **Constructive Alignment and Learner-Centered Backward
     ▼                               ▼                               ▼
 ┌───────────────────────┐ ┌───────────────────┐ ┌───────────────────────┐
 │ 2. ACTIVE LEARNING    │ │ 3. INCLUSIVITY    │ │ 4. SCAFFOLDING &      │
-│ (Tanner 2013 Strategies│ │ & BELONGING       │ │ COGNITIVE LOAD        │
-│ TPS, Concept Tests)   │ │ (Psych Safety)    │ │ (Ambrose & Lovett)    │
+│ TPS, Concept Tests    │ │ & BELONGING       │ │ COGNITIVE LOAD        │
+│ wait, write, share    │ │ (Psych Safety)    │ │ worked examples       │
 └───────────────────────┘ └───────────────────┘ └───────────────────────┘
     │                               │                               │
     └───────────────────────────────┼───────────────────────────────┘
@@ -59,7 +59,7 @@ The guiding philosophy is **Constructive Alignment and Learner-Centered Backward
 
 ## Pillar Breakdown & Key Research
 
-### 1. Backward Course Design (Wiggins & McTighe 2005)
+### 1. Backward Course Design
 
 Start with the end in mind. Avoid the "twin sins" of instruction: _aimless activity-focused teaching_ (doing fun labs with no clear goal) and _coverage-focused teaching_ (racing through a textbook without verifying learner understanding).
 
@@ -71,25 +71,25 @@ See [references/backward-design-guide.md](references/backward-design-guide.md) f
 
 ---
 
-### 2. Teaching for Belonging & Inclusivity (Asai 2020, Rainey et al. 2018)
+### 2. Teaching for Belonging & Inclusivity
 
 Learners learn best in an environment where they feel respected, valued, and psychologically safe.
 
 - **Identity Awareness**: Recognize the diverse backgrounds, socio-economic contexts, and identities learners bring to the classroom (e.g., first-generation learners, international learners, underrepresented minorities).
 - **Mitigate Stereotype Threat & Imposter Syndrome**: Normalize struggle as an inherent, healthy part of learning rather than a lack of innate ability.
-- **Process Praise (Dwyer 2010)**: Praise effort, strategic problem-solving, and persistence (_"Your systematic error decomposition was effective"_) rather than innate intelligence (_"You are so smart at math"_), fostering a growth mindset.
+- **Process praise**: Praise effort, strategic problem-solving, and persistence (_"Your systematic error decomposition was effective"_) rather than innate intelligence (_"You are so smart at math"_), fostering a growth mindset.
 - **Equitable Classroom Participation**: Never rely solely on calling on the first raised hands (which privileges the most extroverted/confident). Use **Think-Pair-Share**, **anonymous polling**, or **structured random calling** with advance notice.
 
 ---
 
-### 3. Active Learning & Facilitation (Tanner 2013, Felder & Brent 2016, Freeman et al. 2014)
+### 3. Active Learning & Facilitation
 
 Extensive meta-analyses show that active learning decreases failure rates in STEM by 55% compared to pure traditional lecturing.
 
 - **The 15-Minute Rule**: Cognitive retention plummets after 10–15 minutes of uninterrupted lecturing. Break every class into 10–15 minute instructional chunks followed by an active learner retrieval/application task.
 - **High-Impact Active Learning Techniques**:
   - **Think-Pair-Share (TPS)**: Individual reflection (1–2 min) $\to$ Peer discussion (2–3 min) $\to$ Whole-class debrief (3–5 min).
-  - **Peer Instruction / Concept Tests (Mazur / Wieman)**: Pose a conceptual multiple-choice question $\to$ Solo vote $\to$ Peer debate with adjacent learner $\to$ Re-vote $\to$ Instructor-led synthesis.
+  - **Peer instruction concept tests**: Pose a conceptual multiple-choice question $\to$ Solo vote $\to$ Peer debate with adjacent learner $\to$ Re-vote $\to$ Instructor-led synthesis.
   - **Jigsaw**: Break a complex problem into 4 sub-topics. Expert groups master one part, then regroup into mixed teams where each learner teaches their sub-topic to their peers.
   - **Minute Paper / Muddiest Point**: 2-minute exit ticket: _"What was the most critical concept learned today, and what remains most confusing?"_
 
@@ -97,7 +97,7 @@ See [references/active-learning-catalog.md](references/active-learning-catalog.m
 
 ---
 
-### 4. Scaffolding & Cognitive Load Management (Ambrose & Lovett 2014)
+### 4. Scaffolding & Cognitive Load Management
 
 Novices and experts organize knowledge differently. Experts chunk information automatically; novices can be overwhelmed by cognitive load.
 
@@ -107,7 +107,7 @@ Novices and experts organize knowledge differently. Experts chunk information au
 
 ---
 
-### 5. Actionable Feedback & Transparent Grading (Ambrose et al. 2010, Nilson, Schinske & Tanner)
+### 5. Actionable Feedback & Transparent Grading
 
 - **4 Characteristics of Effective Feedback**:
   1. **Goal-Directed**: Tied explicitly to the stated ILO.

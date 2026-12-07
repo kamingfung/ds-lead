@@ -96,7 +96,7 @@ Test the finding by standard.md, Test a Finding on Data.
 Write one file per inline comment and `summary.md` ([format.md](references/format.md)). Run:
 
 ```bash
-python skills/review-pr/scripts/check_drafts.py <draft folder>
+python3 skills/review-pr/scripts/check_drafts.py <draft folder>
 ```
 
 **Gate:** the script exits 0.

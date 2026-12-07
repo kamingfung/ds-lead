@@ -1,6 +1,6 @@
 # Answering a review
 
-Applies to comments on a pull request or a report. The reply rules follow "How to write a rebuttal letter", Nat. Methods 23, 1919 (2026), doi:10.1038/s41592-026-03261-0.
+Applies to comments on a pull request or a report.
 
 A review round ends when every comment has a verified answer and the reviewer can check each fix on its own. Make each answer cheap to confirm.
 
@@ -32,7 +32,7 @@ A review round ends when every comment has a verified answer and the reviewer ca
 
 - Push once per round, after every comment is answered, because each push reruns CI and notifies every reviewer.
 - Post one summary per round as a reply under the reviewer's own review-summary comment. With no such comment, post it top-level. With two or more reviewers who each posted a summary, reply under each, or under one and link it from the others.
-- Shape the summary: the head sha first, one bullet per finding with its fix commit, then whether outputs change (with the evidence), the test count and the CI state. Example: "Review round answered, head [sha](link). \* finding → fix ([sha](link)). Outputs do not change (evidence). Tests: N passed. CI is running." Then any open question.
+- Shape the summary: the head sha first, one bullet per finding with its fix commit, then whether outputs change (with the evidence), the test count and the CI state. Example: "Review round answered, head [abc1234](https://git.example.com/org/repo/commits/abc1234). \* finding → fix ([def5678](https://git.example.com/org/repo/commits/def5678)). Outputs do not change (evidence). Tests: N passed. CI is running." Then any open question.
 - Request a fresh review once each comment has a response and CI is running.
 - After three written rounds with a blocking comment still open, stop writing and meet the reviewer to rethink the approach.
 
