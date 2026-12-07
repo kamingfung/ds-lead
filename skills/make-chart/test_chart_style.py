@@ -354,3 +354,18 @@ def test_categorical_colors_stay_apart_for_every_vision_type(kind: str) -> None:
         for a, b in itertools.combinations(colors, 2)
     ]
     assert min(gaps) >= 10, f"{kind}: closest pair is {min(gaps):.1f} apart"
+
+
+def test_color_pairings_use_palette_tokens() -> None:
+    """Every token in the README pairing table is a token of palette.css."""
+    palette: dict[str, str] = cs.read_palette(cs.DEFAULT_PALETTE)
+    readme: str = (Path(cs.DEFAULT_PALETTE).parent / "README.md").read_text(
+        encoding="utf-8"
+    )
+    section: str = readme.split("## Color pairings", 1)[1]
+    rows: list[str] = [ln for ln in section.splitlines() if re.match(r"\| `\w+`", ln)]
+    assert len(rows) == 11
+    for row in rows:
+        tokens: list[str] = re.findall(r"`(\w+)`", row)
+        assert len(tokens) == 5
+        assert set(tokens) <= set(palette), set(tokens) - set(palette)

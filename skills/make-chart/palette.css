@@ -17,5 +17,7 @@
   --yellow: #f0e442; /* avoid on thin lines and text */
   --black: #000000;
   --grey: #999999;
+  --taupe: #8a7b70; /* grey-brown: a neutral for pairings, not a series color */
+  --camel: #b98d5f; /* camel: a neutral for pairings, not a series color */
   --losstint: #dfb8a6; /* light step between rust and paper in the diverging ramp */
 }

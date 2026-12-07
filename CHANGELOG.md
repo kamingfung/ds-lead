@@ -4,6 +4,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+- `make-chart`: two new neutral colors, `--taupe` and `--camel`, and a color-pairing table in the palette README (four partners for each of 11 base colors), with a test that every token in it exists. No existing color changes.
 - `make-deck`: open-slide is now the only way to write a `.pptx`. `render_openslide.export_pptx` wraps the HTML pages in an open-slide project and exports them, so the pptx has the layout of the HTML deck. Charts and diagrams are pictures, not native charts, so they have no "Edit Data". `render_pptx.py`, `points()` and the python-pptx and Pillow dependencies are gone, and a rebuilt `.pptx` no longer has identical bytes. The export needs Node, npm and Chrome. `deck.css` now holds slide styles only; `viewer.css` holds the HTML viewer's. The gallery and the food-supply example are regenerated, and `deck-gallery/gallery.pptx` is rebuilt.
 - `make-deck`: the pptx export installs open-slide from a committed lockfile, gives each call its own slide id so parallel exports do not clash, stops its dev server with SIGKILL when SIGTERM fails, and fails at once when the server exits. A test exports a 2-slide deck and skips when node, npm or Chrome is missing.
 - `make-deck`: new `SKILL.md` section "Write HTML That Survives the pptx Export" and three tests keep three export losses fixed: a number glued to its heading, a badge drawn inside its tag text, and an empty list indent. The pptx also drops a list indent where open-slide drops the bullet.
