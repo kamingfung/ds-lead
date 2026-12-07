@@ -1,33 +1,33 @@
 # Style
 
-Every color, size and chart rule below comes from `theme.py`, `charts.py`, `render_html.py`, `render_pptx.py` and `deck.css`. Where the HTML and the pptx differ, the text says so.
+Every color, size and chart rule below comes from `theme.py`, `charts.py`, `render_html.py` and `deck.css`. The pptx is the HTML pages exported through open-slide, so the two match. The text says where they differ.
 
 ## Colors
 
-| Token       | Hex       | Use                                                                                                                                   |
-| ----------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `ink`       | `#3b1a18` | Body text, the first chart series, total bars in a waterfall, zero lines and the cover ground.                                        |
-| `accent`    | `#1d4a62` | Kickers, headings, metrics, gain bars, the second series, the fill of a highlighted flow step and of a tree root.                     |
-| `loss`      | `#a04b2d` | Loss bars in waterfall and diverging charts, and the dropped-status marker.                                                           |
-| `ochre`     | `#d69a2e` | The third chart series and the open-status marker.                                                                                    |
-| `sage`      | `#95a87f` | The fourth chart series and the kept-status marker.                                                                                   |
-| `sienna`    | `#6c2b27` | The fifth series color. No chart reaches it: line takes up to three series and stacked100 takes up to four.                           |
-| `highlight` | `#7fb3cc` | The highlighted column in a column chart. The pptx cover also uses it as the accent color.                                            |
-| `light`     | `#c6beb3` | Footer rule, waterfall connector lines, diagram connectors, the dashed outline of a panel, and dimmed cover text.                     |
-| `panel`     | `#f2ece1` | Fill for cards in `cards3` and `options3`, the `Panel` block, diagram boxes, matrix quadrants, pptx table headers and pptx KPI tiles. |
-| `grid`      | `#e5ddd0` | Chart gridlines and table row rules.                                                                                                  |
-| `gray`      | `#767676` | Source line, page number, captions, axis text and the reference line.                                                                 |
-| `paper`     | `#fbf8f3` | Slide background, text inside total bars, and text on accent fills (flow step, tree root, Gantt bars).                                |
-| `tint`      | `#e6eff3` | The recommendation strip under `options3`, and the badge on a card.                                                                   |
-| `loss_tint` | `#dfb8a6` | Not used. No renderer reads this token.                                                                                               |
-| `white`     | `#ffffff` | KPI tile fill in HTML, and white labels on dark bars and dark stacked segments.                                                       |
-| `surround`  | `#29221e` | Background behind the HTML stage when the window is not 16:9.                                                                         |
+| Token       | Hex       | Use                                                                                                               |
+| ----------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `ink`       | `#3b1a18` | Body text, the first chart series, total bars in a waterfall, zero lines and the cover ground.                    |
+| `accent`    | `#1d4a62` | Kickers, headings, metrics, gain bars, the second series, the fill of a highlighted flow step and of a tree root. |
+| `loss`      | `#a04b2d` | Loss bars in waterfall and diverging charts, and the dropped-status marker.                                       |
+| `ochre`     | `#d69a2e` | The third chart series and the open-status marker.                                                                |
+| `sage`      | `#95a87f` | The fourth chart series and the kept-status marker.                                                               |
+| `sienna`    | `#6c2b27` | The fifth series color. No chart reaches it: line takes up to three series and stacked100 takes up to four.       |
+| `highlight` | `#7fb3cc` | The highlighted column in a column chart.                                                                         |
+| `light`     | `#c6beb3` | Footer rule, waterfall connector lines, diagram connectors, the dashed outline of a panel, and dimmed cover text. |
+| `panel`     | `#f2ece1` | Fill for cards in `cards3` and `options3`, the `Panel` block, diagram boxes, matrix quadrants and KPI tiles.      |
+| `grid`      | `#e5ddd0` | Chart gridlines and table row rules.                                                                              |
+| `gray`      | `#767676` | Source line, page number, captions, axis text and the reference line.                                             |
+| `paper`     | `#fbf8f3` | Slide background, text inside total bars, and text on accent fills (flow step, tree root, Gantt bars).            |
+| `tint`      | `#e6eff3` | The recommendation strip under `options3`, and the badge on a card.                                               |
+| `loss_tint` | `#dfb8a6` | Not used. No renderer reads this token.                                                                           |
+| `white`     | `#ffffff` | KPI tile fill in HTML, and white labels on dark bars and dark stacked segments.                                   |
+| `surround`  | `#29221e` | Background behind the HTML stage when the window is not 16:9.                                                     |
 
 ## Type
 
-Headings and body use Arial. The pptx sets numbers in table cells in Consolas. The theme also names Menlo for mono text, but no CSS rule uses it, so HTML numbers stay in Arial with tabular figures.
+Headings and body use Arial. The theme also names Menlo for mono text, but no CSS rule uses it, so HTML numbers stay in Arial with tabular figures.
 
-Sizes are in CSS pixels. In pptx, each pixel is 0.75 points (`points()`), so a 19 px body line is 14.25 pt.
+Sizes are in CSS pixels. In pptx, each pixel is 0.75 points so a 19 px body line is 14.25 pt.
 
 | Role        | Size         | Notes                                                 |
 | ----------- | ------------ | ----------------------------------------------------- |
@@ -44,15 +44,14 @@ Sizes are in CSS pixels. In pptx, each pixel is 0.75 points (`points()`), so a 1
 
 ## Charts
 
-- Every chart kind draws as a native, editable pptx chart. Add a kind only when pptx can draw it natively. [docs/decisions.md](../../docs/decisions.md) says why.
-- Put any other chart, such as a histogram or a fan chart, in an `Image`: a PNG drawn with `make-chart`. The pptx places it at its own aspect ratio, centered in the chart region. Draw the PNG without `chart_header`: the slide title, the lead line and the footer already carry the claim, the metric and the source.
+- Every chart kind is an SVG in the HTML and one picture in the pptx. Keep to the five kinds unless a deck needs more. [docs/decisions.md](../../docs/decisions.md) says why.
+- Put any other chart, such as a histogram or a fan chart, in an `Image`: a PNG drawn with `make-chart`. Both outputs show it as a picture. Draw the PNG without `chart_header`: the slide title, the lead line and the footer already carry the claim, the metric and the source.
 - Series use the colors in order: `ink`, `accent`, `ochre`, `sage` and `sienna`.
 - Line charts add a second encoding. Series 1 is solid, series 2 dashed and series 3 dotted. Each point has a circle marker, and each series ends in a label.
 - A gray dashed line marks a reference, such as a target, with its label.
 - A waterfall shows the start and end totals as ink bars, with each value inside in paper. Each change bar is `accent` when positive and `loss` when negative. Its signed value sits above the bar for an increase and below it for a decrease.
 - Put the unit in the lead line, which is the chart title. Value labels carry a unit only when it is `%` or three characters or fewer.
-- HTML line charts also print the unit above the plot. The pptx does not.
-- A line chart whose axis does not start at zero says so. The HTML prints "Axis does not start at zero" under the plot. The pptx prints no such note.
+- A line chart whose axis does not start at zero says so. The chart prints "Axis does not start at zero" under the plot.
 
 ## Cover and Panels
 

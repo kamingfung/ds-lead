@@ -1,14 +1,14 @@
 """Tests for the gallery deck: layout coverage, chart kinds, sources and both renderers."""
 
-from io import BytesIO
 from pathlib import Path
 
-from pptx import Presentation
+import pytest
 
+import gallery
 from gallery import SOURCE, gallery_deck, main
 from layouts import LAYOUTS
 from render_html import render_html
-from render_pptx import render_pptx
+from render_html import slide_pages
 from spec import Chart, Deck, Slide, Tabs, all_nums, sources_slides, validate
 from theme import HOUSE
 
@@ -124,22 +124,27 @@ def test_html_renderer_puts_every_layout_on_a_slide() -> None:
     assert html.startswith("<!doctype html>")
 
 
-def test_pptx_renderer_writes_one_slide_per_slide_plus_tab_and_sources() -> None:
+def test_pptx_pages_are_one_per_slide_plus_tab_and_sources() -> None:
     # Arrange
     deck: Deck = gallery_deck()
     extra_tabs: int = 1
     expected: int = len(deck.slides) + extra_tabs + len(sources_slides(deck))
 
     # Act
-    presentation: Presentation = Presentation(BytesIO(render_pptx(deck, HOUSE)))
+    pages: list[str] = slide_pages(deck, HOUSE)
 
     # Assert
-    assert len(presentation.slides) == expected
+    assert len(pages) == expected
 
 
-def test_cli_writes_gallery_html_and_pptx_to_the_out_dir(tmp_path: Path) -> None:
-    # Arrange
+def test_cli_writes_gallery_html_and_pptx_to_the_out_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Arrange: stand in for open-slide, which needs node, npm and Chrome
     out_dir: Path = tmp_path / "out"
+    monkeypatch.setattr(
+        gallery, "export_pptx", lambda deck, theme, path: path.write_bytes(b"pptx")
+    )
 
     # Act
     code: int = main(["gallery.py", str(out_dir)])

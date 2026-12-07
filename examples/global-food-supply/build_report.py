@@ -13,6 +13,7 @@ import pandas as pd
 ROOT: Path = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1] / "skills" / "make-deck" / "template"))
 
+# ruff: noqa: E402  (the kit imports need the path line above)
 from charts import to_svg
 from spec import Num
 from theme import HOUSE
@@ -75,15 +76,15 @@ def _html_table(headers: tuple[str, ...], rows: list[list[str]]) -> str:
     """Return an HTML table with escaped headers and cells."""
     head: str = "".join(f"<th>{escape(h)}</th>" for h in headers)
     body: str = "".join(
-        "<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>" for row in rows
+        "<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>"
+        for row in rows
     )
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def _two_cols(
-    left: tuple[str, list[str]], right: tuple[str, list[str]]
-) -> str:
+def _two_cols(left: tuple[str, list[str]], right: tuple[str, list[str]]) -> str:
     """Return the two-column thesis block: a heading and a bullet list per column."""
+
     def column(title: str, items: list[str]) -> str:
         lis: str = "".join(f"<li>{escape(item)}</li>" for item in items)
         return f"<div><h3>{escape(title)}</h3><ul>{lis}</ul></div>"
@@ -94,16 +95,22 @@ def _two_cols(
 def _capital_html(nums: dict[str, Num]) -> str:
     """Return the deprioritize and fund thesis columns for section 4."""
     return _two_cols(
-        ("Aggregate volume thesis (deprioritize)", [
-            f"Global cereal output already grew {nums['cereal_prod_growth_pct'].text()} since 1961 (slide 3).",
-            f"Global supply reached {nums['world_kcal_2023'].text()} kcal/person/day, above human metabolic need (slide 4).",
-            "New acreage expansion yields low marginal caloric security.",
-        ]),
-        ("Regional yield & access thesis (fund)", [
-            f"Africa trails the world mean by {nums['africa_kcal_gap'].text()} kcal/person/day (slide 4).",
-            f"Sub-Saharan Africa faces {nums['ssa_undernourish_2024'].text()} undernourishment (slide 5).",
-            "Yield-gap inputs and post-harvest storage directly convert output into local supply.",
-        ]),
+        (
+            "Aggregate volume thesis (deprioritize)",
+            [
+                f"Global cereal output already grew {nums['cereal_prod_growth_pct'].text()} since 1961 (slide 3).",
+                f"Global supply reached {nums['world_kcal_2023'].text()} kcal/person/day, above human metabolic need (slide 4).",
+                "New acreage expansion yields low marginal caloric security.",
+            ],
+        ),
+        (
+            "Regional yield & access thesis (fund)",
+            [
+                f"Africa trails the world mean by {nums['africa_kcal_gap'].text()} kcal/person/day (slide 4).",
+                f"Sub-Saharan Africa faces {nums['ssa_undernourish_2024'].text()} undernourishment (slide 5).",
+                "Yield-gap inputs and post-harvest storage directly convert output into local supply.",
+            ],
+        ),
     )
 
 

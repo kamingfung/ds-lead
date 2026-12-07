@@ -41,4 +41,4 @@ The canvas is 1280 × 720 CSS pixels. Side margins are 56 px, and the gutter bet
 
 The source line lists the distinct `Num` sources on the slide, in the order they first appear, joined by semicolons. A slide with no `Num` has no source text.
 
-The deck ends with `Backup · Sources` slides. Each one holds up to 9 rows of slide number, item, value and source, and each shows the note "Values as of" followed by the deck's `as_of` value. The pptx also gets one slide per tab, titled with the tab name after a middle dot.
+The deck ends with `Backup · Sources` slides. Each one holds up to 9 rows of slide number, item, value and source, and each shows the note "Values as of" followed by the deck's `as_of` value. The pptx also gets one slide per tab; each shows only that tab's charts.
