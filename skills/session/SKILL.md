@@ -34,10 +34,11 @@ When you start a session or pick up work from another machine or agent:
 
 ## 4. Progress file
 
-Keep the sections in this order: Brief, Progress, Decisions.
+Keep the sections in this order: Brief, Progress, Results, Decisions.
 
 - **Brief** (written before implementation, never edited): the goal, the pass criteria, and links to the ticket, the spec and the PR.
 - **Progress** (updated every session): status (on track, at risk, blocked, done), the last items completed, the next steps with file paths, the blockers.
+- **Results** (append-only): each analysis result that can change when the data changes, such as a metric, an estimate or a count. Each entry gives the date, the data snapshot (table and as-of date, file hash or query id), the result with its unit, and one evidence line (run id, notebook commit or query id).
 - **Decisions** (append-only): each entry gives the date, what was chosen, what was rejected, why, and one evidence line (a commit sha, PR, `file:line`, run id or query id).
 
 Decision entries:
@@ -45,6 +46,14 @@ Decision entries:
 - Add an entry when the approach changes (a choice between options, a switch to another approach, a revert), at the time it happens, not only for the final choice.
 - Before you hand off or close the session, check each entry: it is a real decision, and its evidence line opens and shows what it says.
 - Check that each change of approach that shaped the work has an entry.
+
+Result entries:
+
+- Add an entry each time you compute or rerun a result that a reader or a decision uses, not only when code changes.
+- When a rerun on new data moves a result, append a new entry with the new snapshot; never overwrite the old one. A reader then sees that the result moved with the data, not with the code.
+- When a moved result changes a decision, append a Decisions entry that names both Results entries.
+
+Example Results entry: `2026-03-02 | orders table as of 2026-02-28 | holdout MAPE 8.4% | run 41c7`.
 
 Rules:
 

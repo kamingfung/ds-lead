@@ -78,9 +78,30 @@ Write in the spirit of ASD-STE100 (Simplified Technical English) and _The Elemen
 
 | Document type           | Primary home                    | Key requirement                                                                    |
 | ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------- |
-| Model / pipeline doc    | `docs/`                         | Overview, method, parameters mirroring YAML, reproducibility commands, back matter |
+| Model doc               | `MODEL.md` in the model folder  | Section 8, Model Docs                                                              |
+| Pipeline doc            | `docs/`                         | Overview, method, parameters mirroring YAML, reproducibility commands, back matter |
 | Experiment / PR summary | PR description or `changelogs/` | Hypothesis, arms, metric, baseline vs. branch result table, decision               |
 | Developer guide         | `docs/developer_guides/*.md`    | Imperative voice, one rule per bullet, good/bad example only where ambiguous       |
+
+## 8. Model Docs
+
+A _model doc_ is one maintained file per model that says what the model does and how far to trust it. It lives as `MODEL.md` in the folder that holds the model's code, so a reader finds it next to the code and a check can pair them.
+
+Give it these sections, in this order:
+
+1. **Predicts:** the target, its unit, its grain (per customer, per day) and the horizon.
+2. **Inputs:** each feature or table, its source and its refresh cadence.
+3. **Assumptions:** what must hold for the output to be valid, for example "demand is stationary within a week".
+4. **Known limits:** segments, ranges or regimes where the model is wrong or untested.
+5. **Last validation:** the date, the data snapshot, the metric and its value, and the run id.
+
+Update the model doc in the same commit when:
+
+- Model code in its folder changes. The pre-push hook `scripts/check_model_doc.py` fails a branch that changes a `.py` file under a folder with a `MODEL.md` but leaves that `MODEL.md` unchanged.
+- A validation reruns: replace Last validation, and log the old result in the ticket's progress file (skill `session`, Results).
+- An input, assumption or limit changes, even with no code change.
+
+If a code change does not change the doc's content, add or update one line under Last validation that says the doc was checked and on which commit.
 
 ## Document structure additions
 
