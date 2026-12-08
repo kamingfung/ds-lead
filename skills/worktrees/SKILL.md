@@ -23,17 +23,17 @@ Give each branch its own folder with `git worktree`, so several branches stay op
 
 ## 2. Layout
 
-Default: a normal clone stays on `main`, and every other branch lives in a sibling folder `<repo>.worktrees/<branch>`. The worktree folder sits beside the repo, never inside it, so recursive tools (`grep`, `ruff`, `pytest`, `git clean`) never scan another branch.
+Default: a normal clone stays on `main`, and every other branch lives in a sibling folder `<repo>-worktrees/<branch>`. The worktree folder sits beside the repo, never inside it, so recursive tools (`grep`, `ruff`, `pytest`, `git clean`) never scan another branch.
 
 ```
 ~/repos/
 ├── <repo>/                  # main checkout: stays on main, never edited
-└── <repo>.worktrees/
+└── <repo>-worktrees/
     ├── <ticket>-short-description/
     └── <ticket>-other-task/
 ```
 
-- **Exception, app-managed worktrees:** the Claude desktop app creates its own worktrees and may recycle them. They sit in `<repo>/.claude/worktrees/` or, for a session started with its own worktree, in `~/repos/<repo>-worktrees/<branch>-<suffix>` (a hyphen, not a dot). Leave those to the app; do not move them. Create your own with `<repo>.worktrees/<branch>`.
+- **Shared folder, app-managed worktrees:** the Claude desktop app also creates its own worktrees in `~/repos/<repo>-worktrees/<branch>-<suffix>` (a hyphen, not a dot), the same folder you use, and in `<repo>/.claude/worktrees/`. It may recycle them. Leave every worktree you did not create alone; do not move or reuse one.
 - **Folder name:** use the `<ticket>-short-description` slug, not a branch name with slashes (`claude/foo` would nest folders).
 
 Variant, bare clone: keep the git database in `~/repos/<repo>.git` and add `main` as a worktree. Use it only if you want no main checkout at all.
@@ -43,7 +43,7 @@ git clone --bare <remote-url> ~/repos/<repo>.git
 # A bare clone tracks no remote branches; without this line `origin/main` does not exist.
 git -C ~/repos/<repo>.git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
 git -C ~/repos/<repo>.git fetch origin
-git -C ~/repos/<repo>.git worktree add ~/repos/<repo>.worktrees/main main
+git -C ~/repos/<repo>.git worktree add ~/repos/<repo>-worktrees/main main
 ```
 
 ## 3. Create a Worktree
@@ -54,13 +54,13 @@ Name the branch and the folder alike, starting with the ticket id: `<ticket>-sho
 git -C ~/repos/<repo> fetch origin
 
 # Branch whose PR targets main
-git -C ~/repos/<repo> worktree add ~/repos/<repo>.worktrees/<branch> -b <branch> origin/main
+git -C ~/repos/<repo> worktree add ~/repos/<repo>-worktrees/<branch> -b <branch> origin/main
 
 # Stacked branch whose PR targets a parent branch
-git -C ~/repos/<repo> worktree add ~/repos/<repo>.worktrees/<branch> -b <branch> <parent-branch>
+git -C ~/repos/<repo> worktree add ~/repos/<repo>-worktrees/<branch> -b <branch> <parent-branch>
 
 # Read-only look at another branch, with no new branch
-git -C ~/repos/<repo> worktree add --detach ~/repos/<repo>.worktrees/<name> origin/<other-branch>
+git -C ~/repos/<repo> worktree add --detach ~/repos/<repo>-worktrees/<name> origin/<other-branch>
 ```
 
 ## 4. Work in a Worktree
@@ -76,7 +76,7 @@ Remove a worktree once its PR is merged or its work is abandoned and pushed. Thi
 
 ```bash
 git -C ~/repos/<repo> worktree list
-git -C ~/repos/<repo> worktree remove ~/repos/<repo>.worktrees/<branch>
+git -C ~/repos/<repo> worktree remove ~/repos/<repo>-worktrees/<branch>
 git -C ~/repos/<repo> worktree prune   # drop records of folders deleted by hand
 ```
 
