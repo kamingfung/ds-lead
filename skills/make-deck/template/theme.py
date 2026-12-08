@@ -20,6 +20,9 @@ class Theme:
     panel: str = "#f2ece1"
     grid: str = "#e5ddd0"
     gray: str = "#767676"
+    light_grey: str = "#999999"  # chart `--grey`: baseline and peer series, not text
+    taupe: str = "#8a7b70"
+    camel: str = "#b98d5f"
     paper: str = "#fbf8f3"
     tint: str = "#e6eff3"
     loss_tint: str = "#dfb8a6"

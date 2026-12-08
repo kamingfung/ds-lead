@@ -3,8 +3,9 @@
 
 The chart palette is `skills/make-chart/palette.css`. The deck theme is `Theme` in
 `skills/make-deck/template/theme.py`. Each skill keeps its own copy so it installs alone;
-this check keeps the copies equal for the roles in ROLES. `gray` is left out on purpose:
-the deck uses a darker grey so small text passes the contrast check.
+this check keeps the copies equal for the roles in ROLES. The deck's text `gray` is left out
+on purpose: it is darker so small text passes the contrast check. The chart `--grey` maps to
+the deck's `light_grey`.
 
     python3 scripts/check_palette_sync.py
     python3 scripts/check_palette_sync.py --selftest
@@ -28,6 +29,9 @@ ROLES: dict[str, str] = {
     "panel": "panel",
     "tint": "tint",
     "paper": "paper",
+    "light_grey": "grey",
+    "taupe": "taupe",
+    "camel": "camel",
 }
 CHART_CSS = Path("skills/make-chart/palette.css")
 DECK_THEME = Path("skills/make-deck/template/theme.py")
@@ -62,10 +66,10 @@ def selftest() -> int:
     cases = [
         (
             {"ink": "#111111", "accent": "#222222"},
-            9,
-        ),  # the other nine roles are missing
-        ({"ink": "#111111", "accent": "#999999"}, 10),  # plus one drifted color
-        ({}, 11),
+            12,
+        ),  # the other twelve roles are missing
+        ({"ink": "#111111", "accent": "#999999"}, 13),  # plus one drifted color
+        ({}, 14),
     ]
     for deck, expected in cases:
         got = len(differences(deck, chart))
