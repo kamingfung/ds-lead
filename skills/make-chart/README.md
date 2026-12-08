@@ -45,3 +45,23 @@ Ink and burnt sienna are hard to tell apart on thin lines and small markers unde
 5. Call `show_all_palettes()` and look at the three simulated rows.
 6. Regenerate the pictures in [`examples/make-chart/`](../../examples/make-chart/) with the command in its README.
 7. Add one line to `CHANGELOG.md` under Unreleased.
+
+## Color pairings
+
+Use these pairs when a chart, a slide or a page needs a second color beside a first one. Each row lists four good partners for the base color. The pairs come from a men's color-matching guide; the roles are mapped to house tokens, and `--taupe` and `--camel` are neutrals added for them. `--paper` is white, `--panel` is beige, `--black` is black, `--ink` is dark coffee, `--purple` is burgundy (burnt sienna), `--green` is olive-leaning sage, and `--blue`, `--sky` and `--tint` are the blues.
+
+| Base     | Partner 1 | Partner 2 | Partner 3 | Partner 4 |
+| -------- | --------- | --------- | --------- | --------- |
+| `purple` | `grey`    | `paper`   | `ink`     | `black`   |
+| `taupe`  | `paper`   | `blue`    | `black`   | `panel`   |
+| `ink`    | `blue`    | `purple`  | `panel`   | `green`   |
+| `paper`  | `ink`     | `black`   | `blue`    | `sky`     |
+| `green`  | `ink`     | `paper`   | `panel`   | `camel`   |
+| `panel`  | `black`   | `panel`   | `paper`   | `purple`  |
+| `black`  | `paper`   | `panel`   | `camel`   | `blue`    |
+| `sky`    | `panel`   | `paper`   | `ink`     | `taupe`   |
+| `grey`   | `panel`   | `black`   | `paper`   | `purple`  |
+| `blue`   | `camel`   | `panel`   | `sky`     | `paper`   |
+| `camel`  | `paper`   | `green`   | `panel`   | `purple`  |
+
+Each pair keeps text readable only when the lighter color is the ground and the darker one is the ink; check text contrast before you use a pair for text.
