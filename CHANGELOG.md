@@ -4,6 +4,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+- `make-deck`: `Theme` gains `taupe`, `camel` and `light_grey` (the chart `--grey`), and `scripts/check_palette_sync.py` now checks them against `make-chart/palette.css` (14 shared colors, was 11). No existing color changes.
 - `worktrees`: your own worktrees now live in `<repo>-worktrees/<branch>`, the same folder the Claude desktop app uses (it adds a `-<suffix>`), instead of `<repo>.worktrees/`. Leave every worktree you did not create alone. Existing `<repo>.worktrees/` folders keep working; move them with `git worktree move`.
 - `make-chart`: two new neutral colors, `--taupe` and `--camel`, and a color-pairing table in the palette README (four partners for each of 11 base colors), with a test that every token in it exists. No existing color changes.
 - `make-deck`: open-slide is now the only way to write a `.pptx`. `render_openslide.export_pptx` wraps the HTML pages in an open-slide project and exports them, so the pptx has the layout of the HTML deck. Charts and diagrams are pictures, not native charts, so they have no "Edit Data". `render_pptx.py`, `points()` and the python-pptx and Pillow dependencies are gone, and a rebuilt `.pptx` no longer has identical bytes. The export needs Node, npm and Chrome. `deck.css` now holds slide styles only; `viewer.css` holds the HTML viewer's. The gallery and the food-supply example are regenerated, and `deck-gallery/gallery.pptx` is rebuilt.
