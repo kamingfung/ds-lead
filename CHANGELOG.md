@@ -4,6 +4,8 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+## v1.3.0 (2026-12-08)
+
 - `worktrees`: your own worktrees now live in `<repo>-worktrees/<branch>`, the same folder the Claude desktop app uses (it adds a `-<suffix>`), instead of `<repo>.worktrees/`. Leave every worktree you did not create alone. Existing `<repo>.worktrees/` folders keep working; move them with `git worktree move`.
 - `make-chart`: two new neutral colors, `--taupe` and `--camel`, and a color-pairing table in the palette README (four partners for each of 11 base colors), with a test that every token in it exists. No existing color changes.
 - `make-deck`: open-slide is now the only way to write a `.pptx`. `render_openslide.export_pptx` wraps the HTML pages in an open-slide project and exports them, so the pptx has the layout of the HTML deck. Charts and diagrams are pictures, not native charts, so they have no "Edit Data". `render_pptx.py`, `points()` and the python-pptx and Pillow dependencies are gone, and a rebuilt `.pptx` no longer has identical bytes. The export needs Node, npm and Chrome. `deck.css` now holds slide styles only; `viewer.css` holds the HTML viewer's. The gallery and the food-supply example are regenerated, and `deck-gallery/gallery.pptx` is rebuilt.
@@ -11,7 +13,6 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 - `make-deck`: new `SKILL.md` section "Write HTML That Survives the pptx Export" and three tests keep three export losses fixed: a number glued to its heading, a badge drawn inside its tag text, and an empty list indent. The pptx also drops a list indent where open-slide drops the bullet.
 - `make-deck`: the `RECOMMENDED` badge on a card is an inline block, so a pptx draws it as its own pill beside the tag.
 - `session`: the progress file gains an append-only Results section that logs each analysis result with its date and data snapshot, so a result that moves with the data stays traceable. `write-docs`: new section 8, Model Docs, defines one `MODEL.md` per model folder; new pre-push check `scripts/check_model_doc.py` fails a branch that changes model code without its `MODEL.md`. `plan-work`: new step 3 and section Oracle Sizing, a go or no-go on the impact of a perfect model.
-- `worktrees`: names the app-managed folder `<repo>-worktrees/<branch>-<suffix>` as an exception next to `.claude/worktrees/`, so agents leave it alone and create their own in `<repo>.worktrees/`.
 - `plan-training`: the four reference files pass Prettier, so the pre-push check no longer rewrites them. No content change.
 - `defaults` loads under a YAML parser. `plan-training` and `review-pr` keep citations in `SOURCES.md`. The README skill count matches the 16 skills. A check fails when skill front matter, that count, a relative link, a citation outside `SOURCES.md`, or a path in the enforcement table is wrong. ([#22](https://github.com/kamingfung/ds-lead/pull/22))
 - Claude Code installs the plugin from `.claude-plugin/marketplace.json`; before, `claude plugin update` could not find it. `coding`: a deliberate-simplification comment may carry a tag word.
