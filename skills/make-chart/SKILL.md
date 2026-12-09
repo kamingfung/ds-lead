@@ -16,7 +16,7 @@ description: "Use when making or restyling a matplotlib or seaborn figure, or ch
 7. Leave gridlines off on scatter, waterfall and dot charts. Give a dumbbell chart one light horizontal guide line per row, keep the value axis on a diverging bar chart, and on other charts add only the gridlines readers need with `ax.grid(True, axis="y")`.
 8. Align time axes. Set explicit month or period ticks on each panel. Call `align_headers(fig)` on a grid of charts so the subtitles and source lines line up.
 9. Check label clearance. Place direct labels in open space, and widen the axis limits for labels that sit outside the data.
-10. Save the figure, open the PNG, and look for overlapping labels, clipped text and marks hidden under labels.
+10. Save the figure, open the PNG, and look for overlapping labels, clipped text and marks hidden under labels. Check the layout against [layout rules](../make-deck/layout.md).
 
 ## Rules
 
