@@ -20,4 +20,5 @@ Run this list at step 8. Each line names the rule it checks.
 - [ ] Numbers in titles and prose come from the same tables as the figures (standard.md, Numbers in generated reports)
 - [ ] The outcome block has all four fields (standard.md, Outcome block)
 - [ ] Every variant section is present, or says "Not applicable" with a reason (the variant file)
+- [ ] Every figure, table and page block passes the four layout rules: align, scale, group, space ([make-deck/layout.md](../../make-deck/layout.md))
 - [ ] The lead sentence leads with the so-what, in plain field words (standard.md, Business language)
