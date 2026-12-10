@@ -5,7 +5,7 @@ description: "deck formatting and creation standards for any slide deck: a title
 
 # Make a Deck
 
-The deck kit lives in `template/`. It takes one `Deck` spec, places each slide in one of 24 layouts on a 1280 × 720 canvas, and writes an HTML deck and a `.pptx`. The pptx is the HTML pages exported through [open-slide](https://open-slide.dev/docs) (MIT licensed), so it has the layout of the HTML deck. open-slide is the only way to write a `.pptx`: do not write one with python-pptx or another library. Layout names and regions are in [page-types.md](page-types.md). Colors, type and chart rules are in [style.md](style.md).
+The deck kit lives in `template/`. It takes one `Deck` spec, places each slide in one of 24 layouts on a 1280 × 720 canvas, and writes an HTML deck and a `.pptx`. The pptx is the HTML pages exported through [open-slide](https://open-slide.dev/docs) (MIT licensed), so it has the layout of the HTML deck. open-slide is the only way to write a `.pptx`: do not write one with python-pptx or another library. Layout names and regions are in [page-types.md](page-types.md). Colors, type and chart rules are in [style.md](style.md). The four layout rules are in [layout.md](layout.md).
 
 ## When to Use
 
@@ -93,7 +93,7 @@ open-slide turns the DOM into shapes. It keeps an element's box, background and 
 
 1. Story: read the titles alone. They should read as the summary of the deck.
 2. Numbers: check that every figure has a source. The `Backup · Sources` slides list each one.
-3. Design: open the HTML and the pptx. Check that no text overflows and that labels are clear. Open the pptx in PowerPoint and compare each page with the HTML.
+3. Design: apply [layout.md](layout.md) (align, scale, group, space). Open the HTML and the pptx. Check that no text overflows and that labels are clear. Open the pptx in PowerPoint and compare each page with the HTML.
 
 ## Files
 

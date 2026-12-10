@@ -4,6 +4,7 @@ What changed for a user of the `ds-lead` plugin, newest release first. A release
 
 ## Unreleased
 
+- `make-deck`, `make-report`, `make-chart`: new shared [layout rules](skills/make-deck/layout.md) (align, scale, group, space), with a workflow, three gotchas and a 25 to 35 percent whitespace rule of thumb that fits slides and posters, not dense tables or dashboards. Each skill's review step points to it. No skill is added, so no trigger changes.
 - `make-deck`: `Theme` gains `taupe`, `camel` and `light_grey` (the chart `--grey`), and `scripts/check_palette_sync.py` now checks them against `make-chart/palette.css` (14 shared colors, was 11). No existing color changes.
 - `worktrees`: your own worktrees now live in `<repo>-worktrees/<branch>`, the same folder the Claude desktop app uses (it adds a `-<suffix>`), instead of `<repo>.worktrees/`. Leave every worktree you did not create alone. Existing `<repo>.worktrees/` folders keep working; move them with `git worktree move`.
 - `make-chart`: two new neutral colors, `--taupe` and `--camel`, and a color-pairing table in the palette README (four partners for each of 11 base colors), with a test that every token in it exists. No existing color changes.
